@@ -301,11 +301,12 @@ export function formatDate(
     return 'Invalid Date';
   }
 
-  const options: Intl.DateTimeFormatOptions = {
+  const formatOptions: Record<'short' | 'medium' | 'long', Intl.DateTimeFormatOptions> = {
     short: { year: 'numeric', month: 'numeric', day: 'numeric' },
     medium: { year: 'numeric', month: 'short', day: 'numeric' },
     long: { year: 'numeric', month: 'long', day: 'numeric' },
-  }[format];
+  };
+  const options = formatOptions[format];
 
   return new Intl.DateTimeFormat('en-US', options).format(d);
 }

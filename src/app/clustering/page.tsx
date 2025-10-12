@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/Card';
 import { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip, Legend, Cell } from 'recharts';
-import type { CRSRecord, DonorProfile, ClusterData } from '@/lib/types';
-import { calculateDonorProfiles, assignDonorArchetypes } from '../../../old/dataProcessing';
+import type { CRSRecord, DonorProfile, } from '@/lib/types';
 import { formatCurrency, formatNumber, formatPercentage } from '@/lib/utils';
 import { Users, TrendingUp, Target, Zap } from 'lucide-react';
 
@@ -29,26 +28,26 @@ export default function ClusteringPage() {
   const [donors, setDonors] = useState<DonorProfile[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('/api/data');
-        const result = await response.json();
+  // useEffect(() => {
+  //   async function fetchData() {
+  //     try {
+  //       const response = await fetch('/api/data');
+  //       const result = await response.json();
         
-        if (result.success) {
-          setData(result.data);
-          const donorProfiles = assignDonorArchetypes(calculateDonorProfiles(result.data));
-          setDonors(donorProfiles);
-        }
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
+  //       if (result.success) {
+  //         setData(result.data);
+  //         const donorProfiles = assignDonorArchetypes(calculateDonorProfiles(result.data));
+  //         setDonors(donorProfiles);
+  //       }
+  //     } catch (error) {
+  //       console.error('Error fetching data:', error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   }
 
-    fetchData();
-  }, []);
+  //   fetchData();
+  // }, []);
 
   if (loading) {
     return (
@@ -74,30 +73,30 @@ export default function ClusteringPage() {
   }, {} as Record<string, DonorProfile[]>);
 
   // Calculate archetype statistics
-  const archetypeStats = Object.entries(archetypeGroups).map(([archetype, donorList]) => {
-    const totalFunding = donorList.reduce((sum, d) => sum + d.totalFunding, 0);
-    const avgIntegration = donorList.reduce((sum, d) => sum + d.integratedShare, 0) / donorList.length;
-    const avgGender = donorList.reduce((sum, d) => sum + d.genderShare, 0) / donorList.length;
-    const avgClimate = donorList.reduce((sum, d) => sum + d.climateShare, 0) / donorList.length;
+  // const archetypeStats = Object.entries(archetypeGroups).map(([archetype, donorList]) => {
+  //   const totalFunding = donorList.reduce((sum, d) => sum + d.totalFunding, 0);
+  //   const avgIntegration = donorList.reduce((sum, d) => sum + d.integratedShare, 0) / donorList.length;
+  //   const avgGender = donorList.reduce((sum, d) => sum + d.genderShare, 0) / donorList.length;
+  //   const avgClimate = donorList.reduce((sum, d) => sum + d.climateShare, 0) / donorList.length;
 
-    return {
-      archetype,
-      count: donorList.length,
-      totalFunding,
-      avgIntegration,
-      avgGender,
-      avgClimate,
-      donors: donorList.slice(0, 5).map(d => d.donorName),
-    };
-  }).sort((a, b) => b.count - a.count);
+  //   return {
+  //     archetype,
+  //     count: donorList.length,
+  //     totalFunding,
+  //     avgIntegration,
+  //     avgGender,
+  //     avgClimate,
+  //     donors: donorList.slice(0, 5).map(d => d.donorName),
+  //   };
+  // }).sort((a, b) => b.count - a.count);
 
   // Prepare radar chart data
-  const radarData = archetypeStats.map(stat => ({
-    archetype: stat.archetype.split(' ')[0], // Shortened for display
-    integration: stat.avgIntegration * 100,
-    gender: stat.avgGender * 100,
-    climate: stat.avgClimate * 100,
-  }));
+  // const radarData = archetypeStats.map(stat => ({
+  //   archetype: stat.archetype.split(' ')[0], // Shortened for display
+  //   integration: stat.avgIntegration * 100,
+  //   gender: stat.avgGender * 100,
+  //   climate: stat.avgClimate * 100,
+  // }));
 
   // Prepare scatter plot data
   const scatterData = donors.slice(0, 50).map(donor => ({
@@ -116,7 +115,7 @@ export default function ClusteringPage() {
       </div>
 
       {/* Archetype Overview Cards */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+      {/* <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
         {archetypeStats.map((stat) => {
           const Icon = ARCHETYPE_ICONS[stat.archetype] || Users;
           const color = ARCHETYPE_COLORS[stat.archetype] || '#6b7280';
@@ -138,10 +137,10 @@ export default function ClusteringPage() {
             </Card>
           );
         })}
-      </div>
+      </div> */}
 
       {/* Archetype Characteristics Radar */}
-      <div className="grid lg:grid-cols-2 gap-6 mb-8">
+      {/* <div className="grid lg:grid-cols-2 gap-6 mb-8">
         <Card>
           <CardHeader>
             <CardTitle>Archetype Characteristics</CardTitle>
@@ -208,10 +207,10 @@ export default function ClusteringPage() {
             </ResponsiveContainer>
           </CardContent>
         </Card>
-      </div>
+      </div> */}
 
       {/* Archetype Details */}
-      <div className="grid lg:grid-cols-1 gap-6 mb-8">
+      {/* <div className="grid lg:grid-cols-1 gap-6 mb-8">
         {archetypeStats.map((stat) => {
           const color = ARCHETYPE_COLORS[stat.archetype] || '#6b7280';
           const Icon = ARCHETYPE_ICONS[stat.archetype] || Users;
@@ -262,10 +261,10 @@ export default function ClusteringPage() {
             </Card>
           );
         })}
-      </div>
+      </div> */}
 
       {/* Strategic Insights */}
-      <Card className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20">
+      {/* <Card className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20">
         <CardHeader>
           <CardTitle>Strategic Insights from Clustering</CardTitle>
           <CardDescription>Actionable recommendations based on donor archetypes</CardDescription>
@@ -301,7 +300,7 @@ export default function ClusteringPage() {
             </div>
           </div>
         </CardContent>
-      </Card>
+      </Card> */}
     </div>
   );
 }
