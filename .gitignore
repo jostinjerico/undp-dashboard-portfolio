@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/public/data/crs_data_final.csv
+/public/data/raw/*
+
+/old
+.old
+./old/*
+
