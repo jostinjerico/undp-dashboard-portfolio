@@ -1,44 +1,55 @@
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
 @custom-variant dark (&:is(.dark *));
 
 /* ===================================
    🌍 EcoEquity Design System
-   Theme: Gender × Climate Intelligence
    =================================== */
 
+:root {
+  /* Base Colors (Light) */
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
+  --color-ring: #10b981;
+  --color-primary: #10b981;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1f5f9;
+  --color-secondary-foreground: #0f172a;
+}
 
-     @theme {
-       /* Base Colors (Light) */
-       --color-background: #ffffff;
-       --color-foreground: #0f172a;
-       --color-muted: #f1f5f9;
-       --color-muted-foreground: #64748b;
-       --color-border: #e2e8f0;
-       --color-ring: #10b981;
-       --color-primary: #10b981;
-       --color-primary-foreground: #ffffff;
-       --color-secondary: #f1f5f9;
-       --color-secondary-foreground: #0f172a;
-     }
-  
-     /* Dark Mode Override */
-     @custom-variant dark (&:is(.dark *));
-  
-     @theme dark {
-       --color-background: #020617;
-       --color-foreground: #f8fafc;
-       --color-muted: #1e293b;
-       --color-muted-foreground: #94a3b8;
-       --color-border: #1e293b;
-       --color-ring: #10b981;
-       --color-primary: #10b981;
-       --color-primary-foreground: #ffffff;
-       --color-secondary: #1e293b;
-       --color-secondary-foreground: #f8fafc;
-     }
+.dark {
+  /* Dark Mode Override */
+  --color-background: #020617;
+  --color-foreground: #f8fafc;
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #1e293b;
+  --color-ring: #10b981;
+  --color-primary: #10b981;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #1e293b;
+  --color-secondary-foreground: #f8fafc;
+}
 
+@theme {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --color-ring: var(--color-ring);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+}
 
 /* ===================================
    🔤 Base & Reset

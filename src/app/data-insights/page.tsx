@@ -58,14 +58,14 @@ const ACCENT_COLORS = {
 // Archetype colors matching dashboard style
 const ARCHETYPE_COLORS: Record<string, string> = {
   "Integration Leader": "rgba(16, 185, 129, 0.85)",
-  "Climate Specialist": "rgba(6, 182, 212, 0.75)",
-  "Gender Champion": "rgba(168, 85, 247, 0.75)",
-  "Balanced Contributor": "rgba(139, 92, 246, 0.75)",
-  "Emerging Player": "rgba(245, 158, 11, 0.75)",
+  "Climate Specialist": "rgba(20, 184, 166, 0.85)", // Changed to teal/green
+  "Gender Champion": "rgba(168, 85, 247, 0.85)",
+  "Balanced Contributor": "rgba(59, 130, 246, 0.85)",
+  "Emerging Player": "rgba(245, 158, 11, 0.85)",
   "Natural Integrators": "rgba(16, 185, 129, 0.85)",
-  "Sequential Builders": "rgba(59, 130, 246, 0.75)",
-  "Gender-First Integrators": "rgba(168, 85, 247, 0.75)",
-  "Climate Specialists": "rgba(6, 182, 212, 0.75)",
+  "Sequential Builders": "rgba(59, 130, 246, 0.85)",
+  "Gender-First Integrators": "rgba(168, 85, 247, 0.85)",
+  "Climate Specialists": "rgba(20, 184, 166, 0.85)", // Changed to teal/green
 };
 
 // Types
@@ -660,7 +660,7 @@ export default function DataInsightsPage() {
             subtitle={`${formatNumber(
               insights.totalProjects
             )} projects tracked`}
-            trend="+12.4%"
+            // trend="+12.4%"
             color="emerald"
           />
           <MetricCard
@@ -736,37 +736,103 @@ export default function DataInsightsPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-6">
+                
+
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   <ResponsiveContainer width="100%" height={320}>
                     <PieChart>
                       <defs>
-                        {archetypeData.map((entry, index) => (
-                          <linearGradient
-                            key={entry.name}
-                            id={`gradient${entry.name.replace(/\s+/g, "")}`}
-                            x1="0"
-                            y1="0"
-                            x2="0"
-                            y2="1"
-                          >
-                            <stop
-                              offset="0%"
-                              stopColor={
-                                ARCHETYPE_COLORS[entry.name] ||
-                                "rgba(148, 163, 184, 0.8)"
-                              }
-                              stopOpacity={0.8}
-                            />
-                            <stop
-                              offset="100%"
-                              stopColor={
-                                ARCHETYPE_COLORS[entry.name] ||
-                                "rgba(148, 163, 184, 0.6)"
-                              }
-                              stopOpacity={0.6}
-                            />
-                          </linearGradient>
-                        ))}
+                        {/* Define gradients with explicit colors based on index */}
+                        <linearGradient
+                          id="gradient0"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor="#10b981"
+                            stopOpacity={0.85}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor="#059669"
+                            stopOpacity={0.7}
+                          />
+                        </linearGradient>
+                        <linearGradient
+                          id="gradient1"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor="#3b82f6"
+                            stopOpacity={0.85}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor="#2563eb"
+                            stopOpacity={0.7}
+                          />
+                        </linearGradient>
+                        <linearGradient
+                          id="gradient2"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor="#a855f7"
+                            stopOpacity={0.85}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor="#9333ea"
+                            stopOpacity={0.7}
+                          />
+                        </linearGradient>
+                        <linearGradient
+                          id="gradient3"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor="#14b8a6"
+                            stopOpacity={0.85}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor="#0d9488"
+                            stopOpacity={0.7}
+                          />
+                        </linearGradient>
+                        <linearGradient
+                          id="gradient4"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor="#f59e0b"
+                            stopOpacity={0.85}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor="#d97706"
+                            stopOpacity={0.7}
+                          />
+                        </linearGradient>
                       </defs>
                       <Pie
                         data={archetypeData}
@@ -785,10 +851,7 @@ export default function DataInsightsPage() {
                         {archetypeData.map((entry, index) => (
                           <Cell
                             key={`cell-${index}`}
-                            fill={`url(#gradient${entry.name.replace(
-                              /\s+/g,
-                              ""
-                            )})`}
+                            fill={`url(#gradient${index})`}
                             className="hover:opacity-90 transition-opacity cursor-pointer"
                           />
                         ))}
@@ -798,34 +861,46 @@ export default function DataInsightsPage() {
                   </ResponsiveContainer>
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
-                      {archetypeData.map((archetype, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:shadow-lg transition-all duration-300"
-                        >
-                          <div className="flex items-center gap-3">
-                            <div
-                              className="w-4 h-4 rounded-full shadow-sm"
-                              style={{
-                                backgroundColor:
-                                  ARCHETYPE_COLORS[archetype.name] ||
-                                  "rgba(148, 163, 184, 0.6)",
-                              }}
-                            />
-                            <span className="font-medium text-foreground text-sm">
-                              {archetype.name}
+                      {archetypeData.map((archetype, idx) => {
+                        // Solid colors matching the gradients
+                        const solidColors = [
+                          "#10b981", // Green - Natural Integrators
+                          "#3b82f6", // Blue - Sequential Builders
+                          "#a855f7", // Purple - Gender-First Integrators
+                          "#14b8a6", // Teal - Climate Specialists
+                          "#f59e0b", // Orange - Emerging Player
+                        ];
+
+                        return (
+                          <div
+                            key={idx}
+                            className="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:shadow-lg transition-all duration-300"
+                          >
+                            <div className="flex items-center gap-3">
+                              <div
+                                className="w-4 h-4 rounded-full shadow-sm"
+                                style={{
+                                  backgroundColor:
+                                    solidColors[idx] || "#64748b",
+                                }}
+                              />
+                              <span className="font-medium text-foreground text-sm">
+                                {archetype.name}
+                              </span>
+                            </div>
+                            <span className="text-lg font-bold text-foreground">
+                              {archetype.value}
                             </span>
                           </div>
-                          <span className="text-lg font-bold text-foreground">
-                            {archetype.value}
-                          </span>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
               </CardContent>
             </Card>
+
+           
 
             {/* Top Donors by Funding */}
             <Card className="shadow-xl hover:shadow-2xl transition-all duration-300 border-neutral-200 dark:border-neutral-800">
@@ -907,7 +982,52 @@ export default function DataInsightsPage() {
                   count)
                 </CardDescription>
               </CardHeader>
-              <CardContent className="pt-6">
+              <CardContent className="pt-6 space-y-6">
+                {/* How to Read This Chart - Explanation */}
+                <div className="bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 rounded-lg p-4">
+                  <div className="flex items-start gap-3">
+                    <Info className="w-5 h-5 text-violet-600 dark:text-violet-400 mt-0.5 flex-shrink-0" />
+                    <div className="text-sm space-y-2">
+                      <p className="font-semibold text-violet-900 dark:text-violet-100">
+                        How to Read This Chart
+                      </p>
+                      <div className="text-violet-700 dark:text-violet-300 space-y-1">
+                        <p>
+                          <strong>• X-axis (Horizontal):</strong> Total funding
+                          volume - donors further right have larger budgets
+                        </p>
+                        <p>
+                          <strong>• Y-axis (Vertical):</strong> Integration rate
+                          (%) - donors higher up integrate gender and climate
+                          more effectively
+                        </p>
+                        <p>
+                          <strong>• Bubble size:</strong> Number of projects -
+                          larger bubbles = more projects managed
+                        </p>
+                      </div>
+                      <div className="mt-3 pt-3 border-t border-violet-200 dark:border-violet-700">
+                        <p className="font-medium text-violet-900 dark:text-violet-100 mb-1">
+                          Strategic Insights:
+                        </p>
+                        <p className="text-violet-700 dark:text-violet-300 text-xs">
+                          <strong>Top-right quadrant</strong> = High-performing
+                          donors (large funding + high integration)
+                          <br />
+                          <strong>Top-left quadrant</strong> = Efficient
+                          integrators (smaller budgets but strong integration)
+                          <br />
+                          <strong>Bottom-right quadrant</strong> = Large donors
+                          with integration opportunities
+                          <br />
+                          <strong>Bottom-left quadrant</strong> = Emerging
+                          donors with potential for coordination
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <ResponsiveContainer width="100%" height={450}>
                   <ScatterChart
                     margin={{ top: 20, right: 30, bottom: 40, left: 60 }}
@@ -942,7 +1062,7 @@ export default function DataInsightsPage() {
                       stroke="#64748b"
                       tickFormatter={(value) => formatCurrency(value)}
                       label={{
-                        value: "Total Funding",
+                        value: "Total Funding (USD)",
                         position: "bottom",
                         offset: 20,
                         fill: "#64748b",
@@ -969,17 +1089,53 @@ export default function DataInsightsPage() {
                       name="Projects"
                     />
                     <Tooltip
-                      content={
-                        <CustomTooltip
-                          formatter={(value: any, name: string) => {
-                            if (name === "Total Funding")
-                              return formatCurrency(value);
-                            if (name === "Integration Rate")
-                              return formatPercentage(value);
-                            return formatNumber(value);
-                          }}
-                        />
-                      }
+                      content={({ active, payload }) => {
+                        if (active && payload && payload.length) {
+                          const data = payload[0].payload;
+                          return (
+                            <div className="bg-neutral-900/95 backdrop-blur-md border border-neutral-700 rounded-xl p-4 shadow-2xl">
+                              <p className="text-white font-bold text-base mb-3 border-b border-neutral-700 pb-2">
+                                {data.donorName}
+                              </p>
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between gap-6">
+                                  <span className="text-neutral-300 text-sm">
+                                    Total Funding:
+                                  </span>
+                                  <span className="text-white font-semibold">
+                                    {formatCurrency(data.totalFunding)}
+                                  </span>
+                                </div>
+                                <div className="flex items-center justify-between gap-6">
+                                  <span className="text-neutral-300 text-sm">
+                                    Integration Rate:
+                                  </span>
+                                  <span className="text-emerald-400 font-semibold">
+                                    {formatPercentage(data.integratedShare)}
+                                  </span>
+                                </div>
+                                <div className="flex items-center justify-between gap-6">
+                                  <span className="text-neutral-300 text-sm">
+                                    Total Projects:
+                                  </span>
+                                  <span className="text-violet-400 font-semibold">
+                                    {formatNumber(data.projectCount)}
+                                  </span>
+                                </div>
+                                <div className="flex items-center justify-between gap-6">
+                                  <span className="text-neutral-300 text-sm">
+                                    Behavioral Type:
+                                  </span>
+                                  <span className="text-blue-400 font-semibold text-xs">
+                                    {data.archetype}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        }
+                        return null;
+                      }}
                     />
                     <Scatter
                       data={insights.topDonors}

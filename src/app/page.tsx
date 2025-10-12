@@ -21,7 +21,7 @@ import { Badge } from "@/components/ui/badge";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen font-sans text-neutral-800 dark:text-neutral-200 bg-background">
+    <main className="min-h-screen font-sans bg-gradient-to-br from-neutral-50 via-emerald-50/30 to-cyan-50/30 dark:from-neutral-950 dark:via-emerald-950/20 dark:to-cyan-950/20">
       {/* ========== HERO SECTION ========== */}
       <section className="relative overflow-hidden bg-gradient-mesh">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background pointer-events-none" />
@@ -38,8 +38,8 @@ export default function HomePage() {
               </Badge>
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight animate-fade-in-up">
-              <span className="text-gradient">EcoEquity</span>
+            <h1 className="text-5xl md:text-7xl font-poppins font-bold tracking-tight animate-fade-in-up">
+              <span className="text-gradient ">EcoEquity</span>
             </h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground font-medium animate-fade-in-up max-w-3xl mx-auto">
@@ -317,7 +317,7 @@ export default function HomePage() {
             asChild
             size="lg"
             variant="secondary"
-            className=" text-primary-700 hover:bg-neutral-100 shadow-xl hover:shadow-2xl transition-all-smooth"
+            className="text-grey-800 text-primary-700 hover:bg-neutral-100 shadow-xl hover:shadow-2xl transition-all-smooth"
           >
             <Link href="/dashboard">
               Get Started
