@@ -675,7 +675,7 @@ export default function DataInsightsPage() {
             label="Avg Integration Rate"
             value={formatPercentage(insights.avgIntegrationRate)}
             subtitle="Across all donor portfolios"
-            trend="+8.2%"
+            // trend="+8.2%"
             color="cyan"
           />
           <MetricCard
@@ -1781,7 +1781,7 @@ export default function DataInsightsPage() {
             </div>
           </TabsContent>
         </Tabs>
-        ;{/* Footer Insights */}
+        {/* Footer Insights */}
         <Card className="mt-8 bg-gradient-to-r from-slate-900 to-slate-800 text-white border-slate-700 shadow-xl">
           <CardContent className="py-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
