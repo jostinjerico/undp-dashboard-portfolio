@@ -455,7 +455,7 @@ export default function DashboardPage() {
           onValueChange={setActiveTab}
           className="space-y-8"
         >
-          <TabsList className="relative z-50 grid w-full max-w-3xl mx-auto grid-cols-4 bg-white dark:bg-neutral-900 shadow-md p-1 rounded-xl">
+          <TabsList className="relative z-50 grid w-full max-w-3xl mx-auto grid-cols-3 bg-white dark:bg-neutral-900 shadow-md p-1 rounded-xl">
             {" "}
             <TabsTrigger
               value="overview"
@@ -1200,7 +1200,6 @@ export default function DashboardPage() {
             </div>
           </TabsContent>
 
-          
           {/* QUALITY TAB */}
           <TabsContent value="quality" className="space-y-8">
             {/* Data Quality Metrics */}
