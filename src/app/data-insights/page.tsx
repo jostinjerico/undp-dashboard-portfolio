@@ -736,8 +736,6 @@ export default function DataInsightsPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-6">
-                
-
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   <ResponsiveContainer width="100%" height={320}>
                     <PieChart>
@@ -899,8 +897,6 @@ export default function DataInsightsPage() {
                 </div>
               </CardContent>
             </Card>
-
-           
 
             {/* Top Donors by Funding */}
             <Card className="shadow-xl hover:shadow-2xl transition-all duration-300 border-neutral-200 dark:border-neutral-800">
@@ -1359,11 +1355,16 @@ export default function DataInsightsPage() {
               <CardContent className="pt-6">
                 <div className="space-y-6">
                   {insights.topSectors.map((sector, idx) => {
-                    const integrationRate =
-                      sector.totalFunding > 0
-                        ? sector.integratedFunding / sector.totalFunding
+                    // Add null/undefined checks and default to 0
+                    const totalFunding = Number(sector.totalFunding) || 0;
+                    const integratedFunding =
+                      Number(sector.integratedFunding) || 0;
+
+                    // Calculate percentage safely
+                    const percentage =
+                      totalFunding > 0
+                        ? (integratedFunding / totalFunding) * 100
                         : 0;
-                    const percentage = integrationRate * 100;
 
                     return (
                       <div
@@ -1372,7 +1373,7 @@ export default function DataInsightsPage() {
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-sm font-semibold text-foreground">
-                            {sector.sectorName}
+                            {sector.sectorName || "Unknown Sector"}
                           </span>
                           <div className="text-right">
                             <span
@@ -1387,8 +1388,8 @@ export default function DataInsightsPage() {
                               {percentage.toFixed(1)}%
                             </span>
                             <div className="text-xs text-muted-foreground">
-                              {formatCurrency(sector.integratedFunding)} of{" "}
-                              {formatCurrency(sector.totalFunding)}
+                              {formatCurrency(integratedFunding)} of{" "}
+                              {formatCurrency(totalFunding)}
                             </div>
                           </div>
                         </div>
@@ -1401,7 +1402,7 @@ export default function DataInsightsPage() {
                                 ? "bg-gradient-to-r from-blue-500 to-cyan-500"
                                 : "bg-gradient-to-r from-neutral-400 to-neutral-500"
                             }`}
-                            style={{ width: `${percentage}%` }}
+                            style={{ width: `${Math.min(percentage, 100)}%` }}
                           />
                         </div>
                       </div>
